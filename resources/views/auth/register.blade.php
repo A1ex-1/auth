@@ -7,6 +7,14 @@
 </head>
 <body>
     <h1>Register</h1>
+    @csrf
+        @if ($errors->any())
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        @endif
     <form>
         <lable for="first_name">first_name<label>
         <input id="first_name" type="first_name" name="first_name" required>
@@ -17,5 +25,8 @@
         <lable for="password">password<label>
         <input id="password" type="password" name="password" required>
     </form>
+    <p>
+        <button>submit</button>
+    </p>
 </body>
 </html>
